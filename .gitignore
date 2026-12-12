@@ -32,8 +32,5 @@ Thumbs.db
 .coverage
 htmlcov/
 
-# Model artifacts
-models/*.joblib
-
 # Dataset
 data/

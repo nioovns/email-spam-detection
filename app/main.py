@@ -1,19 +1,20 @@
 import joblib
 from fastapi import FastAPI
 from app.schemas import EmailRequest
+from pathlib import Path
 
 app = FastAPI(title="Email Spam Detection API")
 
-MODEL_DIR = "models"
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "models"
 
 svm_model = joblib.load(
-    f"{MODEL_DIR}/spam_classifier.joblib"
+    MODEL_DIR / "spam_classifier.joblib"
 )
 
 tfidf = joblib.load(
-    f"{MODEL_DIR}/tfidf_vectorizer.joblib"
+    MODEL_DIR / "tfidf_vectorizer.joblib"
 )
-
 
 @app.get("/")
 def root():
@@ -28,5 +29,6 @@ def predict_email(data: EmailRequest):
     prediction = svm_model.predict(email_vector)[0]
 
     return {
-        "prediction": prediction
+        "prediction": prediction,
+        "is_spam": bool(prediction == "spam")
     }
